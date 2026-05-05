@@ -1,0 +1,41 @@
+﻿@model YönetimSistemi.Domain.Entities.Course
+
+@{
+    ViewData["Title"] = "Ders Sil";
+}
+
+<h2>Ders Sil</h2>
+
+<div class="alert alert-danger">
+    Bu dersi silmek istediğine emin misin?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Ders Adı</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Ders Kodu</th>
+        <td>@Model.Code</td>
+    </tr>
+    <tr>
+        <th>Kredi</th>
+        <td>@Model.Credit</td>
+    </tr>
+    <tr>
+        <th>Departman</th>
+        <td>@Model.Department?.Name</td>
+    </tr>
+    <tr>
+        <th>Eğitmen</th>
+        <td>@Model.Instructor?.FullName</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

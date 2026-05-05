@@ -1,0 +1,41 @@
+﻿@model YönetimSistemi.Domain.Entities.Grade
+
+<h2>Not Sil</h2>
+
+<div class="alert alert-danger">
+    Bu not kaydını silmek istediğine emin misin?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Öğrenci</th>
+        <td>@Model.Enrollment?.Student?.FullName</td>
+    </tr>
+    <tr>
+        <th>Ders</th>
+        <td>@Model.Enrollment?.Course?.Name</td>
+    </tr>
+    <tr>
+        <th>Vize</th>
+        <td>@Model.Midterm</td>
+    </tr>
+    <tr>
+        <th>Final</th>
+        <td>@Model.Final</td>
+    </tr>
+    <tr>
+        <th>Ortalama</th>
+        <td>@Model.Average</td>
+    </tr>
+    <tr>
+        <th>Harf Notu</th>
+        <td>@Model.LetterGrade</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

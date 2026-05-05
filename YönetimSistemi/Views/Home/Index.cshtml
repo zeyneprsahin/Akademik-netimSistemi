@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="page-title text-center">
+    <h1>Öğrenci Ders Seçim ve Akademik Yönetim Sistemi</h1>
+    <p class="lead mt-3">
+        Öğrenciler ders seçebilir, yöneticiler akademik süreçleri kolayca yönetebilir.
+    </p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100">
+            <h4>Yönetim Paneli</h4>
+            <p>
+                Departman, eğitmen, öğrenci, ders, sınıf ve dönem işlemlerini yönetin.
+            </p>
+            <a asp-controller="Courses" asp-action="Index" class="btn btn-primary mt-auto">
+                Dersleri Yönet
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100">
+            <h4>Ders Seçimi</h4>
+            <p>
+                Öğrenciler sisteme giriş yaparak açık dersleri seçebilir.
+            </p>
+            <a asp-controller="Enrollments" asp-action="AvailableCourses" class="btn btn-success mt-auto">
+                Ders Seç
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card p-4 h-100">
+            <h4>Duyurular</h4>
+            <p>
+                Akademik duyurular tüm kullanıcılar tarafından görüntülenebilir.
+            </p>
+            <a asp-controller="Announcements" asp-action="Index" class="btn btn-primary mt-auto">
+                Duyuruları Gör
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-3 mb-4">
+        <div class="card p-3 text-center">
+            <h3>12</h3>
+            <p>Veritabanı Tablosu</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card p-3 text-center">
+            <h3>3</h3>
+            <p>Kullanıcı Rolü</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card p-3 text-center">
+            <h3>MVC</h3>
+            <p>Mimari Yapı</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card p-3 text-center">
+            <h3>EF</h3>
+            <p>Entity Framework</p>
+        </div>
+    </div>
+</div>

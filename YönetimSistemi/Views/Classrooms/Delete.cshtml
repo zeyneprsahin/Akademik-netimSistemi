@@ -1,0 +1,25 @@
+﻿@model YönetimSistemi.Domain.Entities.Classroom
+
+<h2>Sınıf Sil</h2>
+
+<div class="alert alert-danger">
+    Bu sınıfı silmek istediğine emin misin?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Sınıf Adı</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Kapasite</th>
+        <td>@Model.Capacity</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

@@ -1,0 +1,14 @@
+﻿@model YönetimSistemi.Domain.Entities.Department
+
+<h2>Bölüm Sil</h2>
+
+<div class="alert alert-danger">
+    <strong>@Model.Name</strong> bölümünü silmek istediğine emin misin?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

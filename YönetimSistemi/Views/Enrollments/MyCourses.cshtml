@@ -1,0 +1,39 @@
+﻿@model IEnumerable<YönetimSistemi.Domain.Entities.Enrollment>
+
+@{
+    ViewData["Title"] = "Derslerim";
+}
+
+<h2>Derslerim</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ders Adı</th>
+            <th>Kod</th>
+            <th>Kredi</th>
+            <th>Departman</th>
+            <th>Eğitmen</th>
+            <th>Seçim Tarihi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Course?.Name</td>
+                <td>@item.Course?.Code</td>
+                <td>@item.Course?.Credit</td>
+                <td>@item.Course?.Department?.Name</td>
+                <td>@item.Course?.Instructor?.FullName</td>
+                <td>@item.EnrollmentDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

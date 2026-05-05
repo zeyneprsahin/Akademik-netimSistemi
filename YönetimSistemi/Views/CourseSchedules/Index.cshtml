@@ -1,0 +1,35 @@
+﻿@model IEnumerable<YönetimSistemi.Domain.Entities.CourseSchedule>
+
+<h2>Ders Programı</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Yeni Program Ekle</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ders</th>
+            <th>Sınıf</th>
+            <th>Gün</th>
+            <th>Başlangıç</th>
+            <th>Bitiş</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Course?.Name</td>
+                <td>@item.Classroom?.Name</td>
+                <td>@item.Day</td>
+                <td>@item.StartTime</td>
+                <td>@item.EndTime</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

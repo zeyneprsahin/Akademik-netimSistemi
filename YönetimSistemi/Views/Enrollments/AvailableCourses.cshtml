@@ -1,0 +1,49 @@
+﻿@model IEnumerable<YönetimSistemi.Domain.Entities.Course>
+
+@{
+    ViewData["Title"] = "Ders Seç";
+}
+
+<h2>Ders Seç</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ders Adı</th>
+            <th>Kod</th>
+            <th>Kredi</th>
+            <th>Departman</th>
+            <th>Eğitmen</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>@course.Name</td>
+                <td>@course.Code</td>
+                <td>@course.Credit</td>
+                <td>@course.Department?.Name</td>
+                <td>@course.Instructor?.FullName</td>
+                <td>
+                    <form asp-action="SelectCourse" method="post">
+                        <input type="hidden" name="courseId" value="@course.Id" />
+                        <button type="submit" class="btn btn-success btn-sm">Dersi Seç</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

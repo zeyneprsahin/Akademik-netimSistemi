@@ -1,0 +1,45 @@
+﻿@model YönetimSistemi.Domain.Entities.CourseSchedule
+
+<h2>Ders Programı Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Ders</label>
+        <select asp-for="CourseId" asp-items="ViewBag.Courses" class="form-control"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Sınıf</label>
+        <select asp-for="ClassroomId" asp-items="ViewBag.Classrooms" class="form-control"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Gün</label>
+        <select asp-for="Day" class="form-control">
+            <option>Pazartesi</option>
+            <option>Salı</option>
+            <option>Çarşamba</option>
+            <option>Perşembe</option>
+            <option>Cuma</option>
+            <option>Cumartesi</option>
+            <option>Pazar</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Başlangıç Saati</label>
+        <input asp-for="StartTime" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Bitiş Saati</label>
+        <input asp-for="EndTime" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Güncelle</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+</form>

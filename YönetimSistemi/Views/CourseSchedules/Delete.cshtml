@@ -1,0 +1,33 @@
+﻿@model YönetimSistemi.Domain.Entities.CourseSchedule
+
+<h2>Ders Programı Sil</h2>
+
+<div class="alert alert-danger">
+    Bu ders programı kaydını silmek istediğine emin misin?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Ders</th>
+        <td>@Model.Course?.Name</td>
+    </tr>
+    <tr>
+        <th>Sınıf</th>
+        <td>@Model.Classroom?.Name</td>
+    </tr>
+    <tr>
+        <th>Gün</th>
+        <td>@Model.Day</td>
+    </tr>
+    <tr>
+        <th>Saat</th>
+        <td>@Model.StartTime - @Model.EndTime</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

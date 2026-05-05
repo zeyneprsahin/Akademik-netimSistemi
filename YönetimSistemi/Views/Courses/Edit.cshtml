@@ -1,0 +1,44 @@
+﻿@model YönetimSistemi.Domain.Entities.Course
+
+@{
+    ViewData["Title"] = "Ders Düzenle";
+}
+
+<h2>Ders Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Ders Adı</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Ders Kodu</label>
+        <input asp-for="Code" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Kredi</label>
+        <input asp-for="Credit" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Departman</label>
+        <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-control"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Eğitmen</label>
+        <select asp-for="InstructorId" asp-items="ViewBag.Instructors" class="form-control"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Dönem</label>
+        <select asp-for="SemesterId" asp-items="ViewBag.Semesters" class="form-control"></select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Güncelle</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+</form>

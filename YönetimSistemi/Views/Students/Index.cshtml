@@ -1,0 +1,38 @@
+﻿
+@model IEnumerable<YönetimSistemi.Domain.Entities.Student>
+
+<div class="page-title">
+    <h2>Öğrenciler</h2>
+    <p>Öğrenci kayıtlarını yönetin!</p>
+</div>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Yeni Öğrenci Ekle</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Öğrenci No</th>
+            <th>Ad Soyad</th>
+            <th>E-mail</th>
+            <th>Kullanıcı Adı</th>
+            <th>Departman</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.StudentNumber</td>
+                <td>@item.FullName</td>
+                <td>@item.Email</td>
+                <td>@item.UserName</td>
+                <td>@item.Department?.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

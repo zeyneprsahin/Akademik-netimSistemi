@@ -1,0 +1,29 @@
+﻿@model YönetimSistemi.Domain.Entities.Announcement
+
+<h2>Duyuru Sil</h2>
+
+<div class="alert alert-danger">
+    Bu duyuruyu silmek istediğine emin misin?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Başlık</th>
+        <td>@Model.Title</td>
+    </tr>
+    <tr>
+        <th>İçerik</th>
+        <td>@Model.Content</td>
+    </tr>
+    <tr>
+        <th>Tarih</th>
+        <td>@Model.CreatedDate.ToShortDateString()</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
